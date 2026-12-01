@@ -165,6 +165,18 @@
       .cta .btn { margin-top: 24px; }
       .ticker-inner { justify-content: flex-start; }
     }
+
+    [hidden] { display: none !important; }
+    .post-card { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; padding: 34px; border: 1px solid var(--line); border-radius: 12px;
+      background: linear-gradient(145deg, rgba(19,37,59,.88), rgba(12,25,42,.78)); transition: .25s; }
+    .post-card:hover { transform: translateY(-4px); border-color: rgba(102,226,209,.38); }
+    .post-meta { display: flex; gap: 16px; flex-wrap: wrap; color: var(--muted); font: .68rem "DM Mono", monospace; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 16px; }
+    .post-meta b { color: var(--cyan); font-weight: 500; }
+    .post-card h3 { font-size: clamp(1.3rem, 2.4vw, 1.8rem); letter-spacing: -.04em; margin-bottom: 14px; font-family: "DM Mono", monospace; font-weight: 500; }
+    .post-card p { color: var(--muted); font-size: .92rem; line-height: 1.8; margin: 0; max-width: 700px; }
+    .post-arrow { width: 54px; height: 54px; border: 1px solid rgba(102,226,209,.35); border-radius: 50%; display: grid; place-items: center; color: var(--cyan); font-size: 1.3rem; }
+    .more-soon { margin-top: 18px; color: #71869f; font: .68rem "DM Mono", monospace; letter-spacing: .08em; text-transform: uppercase; }
+    @media (max-width: 600px) { .post-card { grid-template-columns: 1fr; padding: 24px; } .post-arrow { display: none; } }
   </style>
 </head>
 <body>
@@ -184,11 +196,12 @@
         </a>
         <button class="menu" id="menuBtn" aria-label="Toggle navigation">Menu</button>
         <div class="navlinks" id="navLinks">
-          <a href="#research">Research</a>
-          <a href="#indices">Indices</a>
-          <a href="#method">Methodology</a>
-          <a href="#about">About</a>
-          <a class="nav-cta" href="mailto:quantcirc@gmail.com">Get in touch ↗</a>
+          <a href="#blog">Blog</a>
+          <a href="#research" hidden>Research</a>
+          <a href="#indices" hidden>Indices</a>
+          <a href="#method" hidden>Methodology</a>
+          <a href="#about" hidden>About</a>
+          <a class="nav-cta" href="mailto:research@quantcircles.com">Get in touch ↗</a>
         </div>
       </nav>
     </div>
@@ -202,8 +215,8 @@
           <h1>See the market<br>in <em>new dimensions.</em></h1>
           <p class="hero-copy">QuantCircles explores the mathematics beneath financial markets — uncovering structure, measuring uncertainty and developing new ways to understand risk.</p>
           <div class="actions">
-            <a class="btn btn-primary" href="#research">Explore our research&nbsp; ↘</a>
-            <a class="btn btn-secondary" href="#indices">Discover the indices</a>
+            <a class="btn btn-primary" href="#blog">Read the blog&nbsp; ↘</a>
+            <a class="btn btn-secondary" href="#indices" hidden>Discover the indices</a>
           </div>
           <div class="hero-note mono">Mathematics · Markets · Intelligence</div>
         </div>
@@ -234,7 +247,27 @@
       </div>
     </div>
 
-    <section id="research">
+    <section id="blog">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">01 / Blog</div><h2>Notes from<br>the desk.</h2></div>
+          <p class="section-intro">Short, rigorous essays on the mathematics behind financial time series — written before we build anything bigger.</p>
+        </div>
+        <a class="post-card" href="fft-autocovariance.html">
+          <div>
+            <div class="post-meta"><b>Time series</b><span>Fourier analysis</span><span>1 Dec 2026</span><span>Shankar Maddu</span></div>
+            <h3>IFFT(FFT(x) · CONJ(FFT(x)))</h3>
+            <p>A subtle, unintuitive and beautiful relationship between autocovariance, convolution and the Fourier transform — and why one line of Python computes autocovariance efficiently.</p>
+          </div>
+          <div class="post-arrow" aria-hidden="true">↗</div>
+        </a>
+        <div class="more-soon">More posts coming soon</div>
+      </div>
+    </section>
+
+    <!-- HIDDEN FOR NOW: the Research, Indices, Methodology and About sections are kept intact below.
+     To bring one back, delete the word 'hidden' from its <section> tag (and from its nav link). -->
+    <section id="research" hidden>
       <div class="wrap">
         <div class="section-head">
           <div><div class="kicker">01 / Research agenda</div><h2>Questions worth<br>measuring differently.</h2></div>
@@ -263,14 +296,14 @@
       </div>
     </section>
 
-    <section id="indices">
+    <section id="indices" hidden>
       <div class="wrap feature">
         <div class="feature-copy">
           <div class="kicker">02 / Flagship initiative</div>
           <h2>New measures.<br>Sharper perspectives.</h2>
           <p>Our index programme aims to translate rigorous quantitative research into transparent, reproducible measures of financial-market behaviour.</p>
           <p>The first research initiative is the <strong style="color:var(--text)">QuantCircles Market Fragility Index (Q-MFI)</strong> — an experimental framework exploring market breadth, dependence, volatility instability and distributional change.</p>
-          <a class="btn btn-secondary" href="mailto:quantcirc@gmail.com?subject=QuantCircles%20Index%20Research">Discuss index research&nbsp; ↗</a>
+          <a class="btn btn-secondary" href="mailto:research@quantcircles.com?subject=QuantCircles%20Index%20Research">Discuss index research&nbsp; ↗</a>
         </div>
         <div class="feature-panel">
           <div class="panel-top"><span>Illustrative research visual</span><span>Q-MFI / Concept</span></div>
@@ -292,7 +325,7 @@
       </div>
     </section>
 
-    <section id="method">
+    <section id="method" hidden>
       <div class="wrap">
         <div class="section-head">
           <div><div class="kicker">03 / Research principles</div><h2>Rigour before reach.</h2></div>
@@ -307,7 +340,7 @@
       </div>
     </section>
 
-    <section id="about">
+    <section id="about" hidden>
       <div class="wrap">
         <div class="cta">
           <div>
@@ -315,7 +348,7 @@
             <h2>Curiosity, quantified.</h2>
             <p>QuantCircles is an independent research initiative at the intersection of mathematical methods and financial markets. We welcome thoughtful research conversations and collaborations.</p>
           </div>
-          <a class="btn btn-primary" href="mailto:quantcirc@gmail.com">Start a conversation&nbsp; ↗</a>
+          <a class="btn btn-primary" href="mailto:research@quantcircles.com">Start a conversation&nbsp; ↗</a>
         </div>
       </div>
     </section>
