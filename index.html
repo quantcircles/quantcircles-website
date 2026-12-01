@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08111f">
+  <meta name="description" content="QuantCircles is an independent quantitative research initiative exploring market structure, distributional risk and financial complexity.">
+  <title>QuantCircles — Mathematics of Markets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #08111f;
+      --panel: rgba(15, 29, 48, .78);
+      --panel-solid: #101e31;
+      --line: rgba(164, 190, 220, .14);
+      --text: #edf4ff;
+      --muted: #9aacc3;
+      --cyan: #66e2d1;
+      --blue: #78a9ff;
+      --gold: #e6c27a;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--text); background:
+        radial-gradient(ellipse at 75% 5%, rgba(54, 109, 160, .22), transparent 34rem),
+        radial-gradient(ellipse at 8% 35%, rgba(45, 171, 159, .09), transparent 32rem),
+        var(--bg);
+      font-family: Manrope, system-ui, sans-serif; line-height: 1.6;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+      background-image: linear-gradient(rgba(153,183,217,.025) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(153,183,217,.025) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: linear-gradient(to bottom, black, transparent 85%);
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin: auto; }
+    .mono { font-family: "DM Mono", monospace; letter-spacing: .08em; text-transform: uppercase; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(18px);
+      background: rgba(8,17,31,.78); border-bottom: 1px solid var(--line);
+    }
+    nav { height: 76px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: -.045em; font-size: 1.18rem; }
+    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; }
+    .brand-mark svg { width: 34px; height: 34px; }
+    .brand span span { color: var(--cyan); }
+    .navlinks { display: flex; gap: 30px; align-items: center; color: var(--muted); font-size: .86rem; }
+    .navlinks a:hover { color: var(--text); }
+    .nav-cta { color: var(--cyan) !important; border: 1px solid rgba(102,226,209,.35); padding: 9px 15px; border-radius: 6px; }
+    .menu { display: none; background: none; color: var(--text); border: 1px solid var(--line); border-radius: 7px; padding: 8px 11px; }
+    .hero { padding: 104px 0 82px; position: relative; }
+    .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 48px; align-items: center; }
+    .eyebrow { display: inline-flex; gap: 10px; align-items: center; color: var(--cyan); font-size: .72rem; margin-bottom: 25px; }
+    .eyebrow::before { content: ""; width: 24px; height: 1px; background: var(--cyan); }
+    h1 { font-size: clamp(3.1rem, 6.4vw, 5.7rem); line-height: .99; letter-spacing: -.075em; margin: 0 0 28px; font-weight: 700; }
+    h1 em { color: var(--cyan); font-style: normal; }
+    .hero-copy { color: #afbed1; font-size: 1.08rem; max-width: 590px; line-height: 1.85; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 34px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 13px 19px; border-radius: 6px; font-weight: 700; font-size: .88rem; transition: .2s ease; }
+    .btn-primary { color: #07151d; background: var(--cyan); box-shadow: 0 8px 30px rgba(102,226,209,.15); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 35px rgba(102,226,209,.24); }
+    .btn-secondary { border: 1px solid var(--line); color: var(--text); }
+    .btn-secondary:hover { border-color: rgba(120,169,255,.6); }
+    .hero-note { color: #71869f; font-size: .76rem; margin-top: 24px; }
+    .visual { min-height: 440px; position: relative; display: grid; place-items: center; }
+    .orbital { width: min(100%, 440px); aspect-ratio: 1; position: relative; border-radius: 50%; }
+    .orbital::before, .orbital::after { content: ""; position: absolute; border: 1px solid rgba(120,169,255,.22); border-radius: 50%; inset: 8%; transform: rotate(-27deg) scaleY(.53); }
+    .orbital::after { inset: 18%; transform: rotate(48deg) scaleY(.55); border-color: rgba(102,226,209,.28); }
+    .orbit { position: absolute; inset: 0; border: 1px solid rgba(139,170,209,.16); border-radius: 50%; }
+    .orbit.two { inset: 13%; border-style: dashed; border-color: rgba(102,226,209,.24); }
+    .orbit.three { inset: 27%; border-color: rgba(120,169,255,.25); }
+    .core { position: absolute; width: 112px; height: 112px; top: 50%; left: 50%; transform: translate(-50%,-50%); border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #a4fff0, #2c9c9b 48%, #143c59 78%);
+      box-shadow: 0 0 45px rgba(102,226,209,.24), inset 0 0 25px rgba(255,255,255,.2); }
+    .node { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 20px var(--cyan); }
+    .n1 { top: 15%; left: 51%; } .n2 { top: 49%; right: 5%; background: var(--blue); box-shadow: 0 0 20px var(--blue); }
+    .n3 { bottom: 14%; left: 29%; background: var(--gold); box-shadow: 0 0 20px var(--gold); }
+    .n4 { top: 28%; left: 18%; width: 7px; height: 7px; }
+    .float-label { position: absolute; font: .67rem "DM Mono", monospace; letter-spacing: .1em; color: #829ab7; text-transform: uppercase; }
+    .label-a { top: 13%; right: 2%; } .label-b { bottom: 15%; right: 0; } .label-c { bottom: 6%; left: 13%; }
+    .signal-card { position: absolute; right: -5px; bottom: 18px; width: 190px; padding: 15px 17px; border: 1px solid var(--line); background: rgba(13,27,44,.88); border-radius: 9px; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+    .signal-card small { color: var(--muted); font-size: .64rem; }
+    .signal-card strong { display: block; margin: 5px 0; font: 1.1rem "DM Mono", monospace; color: var(--cyan); }
+    .signal-card .bar { height: 3px; background: #263d55; border-radius: 4px; overflow: hidden; }
+    .signal-card .bar i { display: block; height: 100%; width: 68%; background: linear-gradient(90deg,var(--blue),var(--cyan)); }
+    .ticker { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: rgba(12,25,42,.62); }
+    .ticker-inner { display: flex; justify-content: space-between; gap: 24px; padding: 19px 0; flex-wrap: wrap; }
+    .ticker-item { display: flex; gap: 11px; align-items: center; color: #9aacc3; font: .68rem "DM Mono", monospace; letter-spacing: .08em; text-transform: uppercase; }
+    .ticker-item b { color: var(--cyan); font-weight: 500; }
+    section { padding: 96px 0; }
+    .section-head { display: flex; justify-content: space-between; gap: 40px; align-items: end; margin-bottom: 42px; }
+    .kicker { color: var(--cyan); font: .7rem "DM Mono", monospace; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 13px; }
+    h2 { font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing: -.06em; line-height: 1.08; margin: 0; }
+    .section-intro { max-width: 410px; color: var(--muted); font-size: .94rem; margin: 0; }
+    .cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+    .card { background: linear-gradient(145deg, rgba(19,37,59,.88), rgba(12,25,42,.78)); border: 1px solid var(--line); border-radius: 10px; padding: 27px; min-height: 260px; transition: .25s; }
+    .card:hover { transform: translateY(-5px); border-color: rgba(102,226,209,.38); }
+    .card-index { color: var(--cyan); font: .7rem "DM Mono", monospace; }
+    .card-icon { width: 42px; height: 42px; border: 1px solid rgba(102,226,209,.25); border-radius: 9px; display: grid; place-items: center; margin: 23px 0 18px; color: var(--cyan); font-size: 1.15rem; }
+    h3 { margin: 0 0 11px; font-size: 1.12rem; letter-spacing: -.025em; }
+    .card p { color: var(--muted); font-size: .86rem; line-height: 1.8; margin: 0; }
+    .feature { display: grid; grid-template-columns: .9fr 1.1fr; gap: 70px; align-items: center; }
+    .feature-panel { padding: 31px; border: 1px solid var(--line); border-radius: 12px; background: linear-gradient(145deg,rgba(18,36,58,.95),rgba(10,23,39,.9)); }
+    .panel-top { display: flex; justify-content: space-between; color: var(--muted); font: .67rem "DM Mono",monospace; text-transform: uppercase; letter-spacing: .08em; }
+    .chart { height: 190px; margin: 25px 0 18px; position: relative; border-bottom: 1px solid var(--line); background: repeating-linear-gradient(to bottom, transparent 0, transparent 46px, rgba(153,183,217,.09) 47px); }
+    .chart svg { width: 100%; height: 100%; overflow: visible; }
+    .chart path.line { fill: none; stroke: var(--cyan); stroke-width: 2.6; vector-effect: non-scaling-stroke; }
+    .chart path.area { fill: url(#fade); stroke: none; }
+    .chart-labels { display: flex; justify-content: space-between; color: #71869f; font: .62rem "DM Mono",monospace; }
+    .metric-row { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 24px; }
+    .metric { border-top: 1px solid var(--line); padding-top: 12px; }
+    .metric b { display: block; font: 1.15rem "DM Mono",monospace; color: var(--text); }
+    .metric span { color: var(--muted); font-size: .67rem; }
+    .feature-copy p { color: var(--muted); line-height: 1.9; font-size: .94rem; }
+    .principles { display: grid; grid-template-columns: repeat(4,1fr); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    .principle { padding: 25px; background: rgba(13,27,44,.55); border-right: 1px solid var(--line); }
+    .principle:last-child { border: 0; }
+    .principle b { display: block; color: var(--cyan); font: .7rem "DM Mono",monospace; margin-bottom: 13px; }
+    .principle strong { font-size: .9rem; display: block; margin-bottom: 7px; }
+    .principle span { font-size: .77rem; color: var(--muted); line-height: 1.65; display: block; }
+    .cta { padding: 50px; border: 1px solid rgba(102,226,209,.23); border-radius: 12px; background: radial-gradient(ellipse at 85% 20%,rgba(65,155,158,.18),transparent 50%),linear-gradient(130deg,#11253b,#0c1a2b); display: flex; justify-content: space-between; align-items: center; gap: 30px; }
+    .cta h2 { font-size: clamp(1.8rem,3.5vw,2.7rem); }
+    .cta p { color: var(--muted); margin: 12px 0 0; max-width: 550px; font-size: .9rem; }
+    footer { border-top: 1px solid var(--line); padding: 28px 0; color: #71869f; font-size: .73rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
+    .footer-brand { color: var(--text); font-weight: 800; letter-spacing: -.04em; }
+    .footer-brand span { color: var(--cyan); }
+    .disclaimer { max-width: 720px; margin-top: 12px; line-height: 1.7; }
+    @media (max-width: 850px) {
+      .hero-grid,.feature { grid-template-columns: 1fr; }
+      .hero { padding-top: 75px; }
+      .visual { min-height: 380px; }
+      .section-head { display: block; }
+      .section-intro { margin-top: 18px; }
+      .cards { grid-template-columns: 1fr 1fr; }
+      .principles { grid-template-columns: 1fr 1fr; }
+      .principle:nth-child(2) { border-right: 0; }
+      .principle:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    }
+    @media (max-width: 600px) {
+      .wrap { width: min(var(--max), calc(100% - 34px)); }
+      nav { height: 68px; }
+      .menu { display: block; }
+      .navlinks { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 20px 24px; background: #0b192a; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; gap: 18px; }
+      .navlinks.open { display: flex; }
+      .hero { padding: 66px 0 55px; }
+      h1 { font-size: 3.35rem; }
+      .visual { min-height: 315px; }
+      .signal-card { right: 0; bottom: 0; transform: scale(.88); transform-origin: bottom right; }
+      section { padding: 70px 0; }
+      .cards { grid-template-columns: 1fr; }
+      .card { min-height: auto; }
+      .principles { grid-template-columns: 1fr; }
+      .principle { border-right: 0; border-bottom: 1px solid var(--line); }
+      .principle:nth-child(2) { border-bottom: 1px solid var(--line); }
+      .principle:last-child { border-bottom: 0; }
+      .cta { padding: 30px 24px; display: block; }
+      .cta .btn { margin-top: 24px; }
+      .ticker-inner { justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="#home" aria-label="QuantCircles home">
+          <span class="brand-mark">
+            <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <circle cx="20" cy="20" r="15" stroke="#66e2d1" stroke-width="1.5"/>
+              <ellipse cx="20" cy="20" rx="15" ry="6.5" transform="rotate(-42 20 20)" stroke="#78a9ff" stroke-width="1.4"/>
+              <circle cx="30.7" cy="9.5" r="2.5" fill="#e6c27a"/>
+              <circle cx="20" cy="20" r="3" fill="#66e2d1"/>
+            </svg>
+          </span>
+          <span>Quant<span>Circles</span></span>
+        </a>
+        <button class="menu" id="menuBtn" aria-label="Toggle navigation">Menu</button>
+        <div class="navlinks" id="navLinks">
+          <a href="#research">Research</a>
+          <a href="#indices">Indices</a>
+          <a href="#method">Methodology</a>
+          <a href="#about">About</a>
+          <a class="nav-cta" href="mailto:research@quantcircles.com">Get in touch ↗</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="home">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow mono">Independent quantitative research</div>
+          <h1>See the market<br>in <em>new dimensions.</em></h1>
+          <p class="hero-copy">QuantCircles explores the mathematics beneath financial markets — uncovering structure, measuring uncertainty and developing new ways to understand risk.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#research">Explore our research&nbsp; ↘</a>
+            <a class="btn btn-secondary" href="#indices">Discover the indices</a>
+          </div>
+          <div class="hero-note mono">Mathematics · Markets · Intelligence</div>
+        </div>
+        <div class="visual" aria-label="Abstract orbital illustration representing interconnected market dynamics">
+          <div class="orbital">
+            <div class="orbit"></div><div class="orbit two"></div><div class="orbit three"></div>
+            <div class="core"></div>
+            <i class="node n1"></i><i class="node n2"></i><i class="node n3"></i><i class="node n4"></i>
+            <span class="float-label label-a">Distribution</span>
+            <span class="float-label label-b">Dynamics</span>
+            <span class="float-label label-c">Dependence</span>
+          </div>
+          <div class="signal-card">
+            <small class="mono">Research focus / 01</small>
+            <strong>MARKET STRUCTURE</strong>
+            <div class="bar"><i></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker">
+      <div class="wrap ticker-inner">
+        <div class="ticker-item"><b>01</b> Distributional risk</div>
+        <div class="ticker-item"><b>02</b> Market fragility</div>
+        <div class="ticker-item"><b>03</b> Volatility dynamics</div>
+        <div class="ticker-item"><b>04</b> Quantitative methods</div>
+      </div>
+    </div>
+
+    <section id="research">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">01 / Research agenda</div><h2>Questions worth<br>measuring differently.</h2></div>
+          <p class="section-intro">We investigate market behaviour through statistical, mathematical and computational frameworks — with an emphasis on insights that conventional measures may overlook.</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <div class="card-index">RESEARCH AREA / 01</div>
+            <div class="card-icon">◎</div>
+            <h3>Market structure & fragility</h3>
+            <p>Study dependence, concentration, breadth and the structural conditions that can make markets vulnerable to shocks.</p>
+          </article>
+          <article class="card">
+            <div class="card-index">RESEARCH AREA / 02</div>
+            <div class="card-icon">⌁</div>
+            <h3>Distributional risk</h3>
+            <p>Move beyond variance to examine changes in the shape, tails and geometry of financial return distributions.</p>
+          </article>
+          <article class="card">
+            <div class="card-index">RESEARCH AREA / 03</div>
+            <div class="card-icon">∿</div>
+            <h3>Volatility & uncertainty</h3>
+            <p>Explore the relationship between realised, implied and forecast risk, and the information contained in their disagreement.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="indices">
+      <div class="wrap feature">
+        <div class="feature-copy">
+          <div class="kicker">02 / Flagship initiative</div>
+          <h2>New measures.<br>Sharper perspectives.</h2>
+          <p>Our index programme aims to translate rigorous quantitative research into transparent, reproducible measures of financial-market behaviour.</p>
+          <p>The first research initiative is the <strong style="color:var(--text)">QuantCircles Market Fragility Index (Q-MFI)</strong> — an experimental framework exploring market breadth, dependence, volatility instability and distributional change.</p>
+          <a class="btn btn-secondary" href="mailto:research@quantcircles.com?subject=QuantCircles%20Index%20Research">Discuss index research&nbsp; ↗</a>
+        </div>
+        <div class="feature-panel">
+          <div class="panel-top"><span>Illustrative research visual</span><span>Q-MFI / Concept</span></div>
+          <div class="chart">
+            <svg viewBox="0 0 520 190" preserveAspectRatio="none" role="img" aria-label="Illustrative market fragility curve">
+              <defs><linearGradient id="fade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#66e2d1" stop-opacity=".25"/><stop offset="1" stop-color="#66e2d1" stop-opacity="0"/></linearGradient></defs>
+              <path class="area" d="M0 145 C35 138 44 151 76 126 S125 142 155 108 S204 123 231 96 S277 119 307 83 S348 105 380 65 S423 93 449 43 S490 65 520 25 L520 190 L0 190 Z"/>
+              <path class="line" d="M0 145 C35 138 44 151 76 126 S125 142 155 108 S204 123 231 96 S277 119 307 83 S348 105 380 65 S423 93 449 43 S490 65 520 25"/>
+              <circle cx="449" cy="43" r="4.5" fill="#e6c27a" stroke="#08111f" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="chart-labels"><span>HISTORICAL WINDOW</span><span>OBSERVATION DATE →</span></div>
+          <div class="metric-row">
+            <div class="metric"><b>01</b><span>Dependence</span></div>
+            <div class="metric"><b>02</b><span>Instability</span></div>
+            <div class="metric"><b>03</b><span>Distribution</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="method">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="kicker">03 / Research principles</div><h2>Rigour before reach.</h2></div>
+          <p class="section-intro">A useful measure must be more than an elegant formula. It must be transparent, testable and meaningful beyond the sample in which it was developed.</p>
+        </div>
+        <div class="principles">
+          <div class="principle"><b>01 / TRANSPARENCY</b><strong>Clear methodology</strong><span>Document assumptions, transformations, data sources and limitations.</span></div>
+          <div class="principle"><b>02 / ROBUSTNESS</b><strong>Test beyond history</strong><span>Use out-of-sample analysis and sensitivity testing to challenge results.</span></div>
+          <div class="principle"><b>03 / REPRODUCIBILITY</b><strong>Evidence you can inspect</strong><span>Build research workflows that can be independently examined and repeated.</span></div>
+          <div class="principle"><b>04 / INDEPENDENCE</b><strong>Research-led thinking</strong><span>Prioritise analytical integrity over predictions, promotion or market narratives.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="cta">
+          <div>
+            <div class="kicker">04 / Connect</div>
+            <h2>Curiosity, quantified.</h2>
+            <p>QuantCircles is an independent research initiative at the intersection of mathematical methods and financial markets. We welcome thoughtful research conversations and collaborations.</p>
+          </div>
+          <a class="btn btn-primary" href="mailto:research@quantcircles.com">Start a conversation&nbsp; ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-inner">
+        <div class="footer-brand">Quant<span>Circles</span></div>
+        <div>© <span id="year"></span> QuantCircles. Independent quantitative research.</div>
+        <div class="mono">Mathematics · Markets · Intelligence</div>
+      </div>
+      <div class="disclaimer">QuantCircles is a research initiative. Any index concepts, charts or measures displayed on this website are illustrative and/or experimental unless expressly identified otherwise. Nothing on this website constitutes investment advice, a recommendation, or an offer to buy or sell financial instruments.</div>
+    </div>
+  </footer>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+  </script>
+</body>
+</html>
