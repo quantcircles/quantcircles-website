@@ -226,7 +226,7 @@
     <h1>\(IFFT(FFT(x)\cdot CONJ(FFT(x)))\)</h1>
     <div class="post-meta"><span><b>Shankar Maddu</b></span><span>1 Dec 2026</span><span>QuantCircles Blog</span></div>
 
-    <p>No, this isn’t about D.T.’s infamous tweet ‘Covfefe kerfuffle’, but rather the subtle, unintuitive and yet beautiful relationship between autocovariance, convolution and Fourier transforms. Commonly used in signal processing, it is also a very powerful and computationally efficient technique in time series analysis. First, notation and definitions.</p>
+    <p>A subtle, unintuitive and yet beautiful relationship between autocovariance, convolution and Fourier transforms. Commonly used in signal processing, it is also a very powerful and computationally efficient technique in time series analysis. First, notation and definitions.</p>
 
     <h2>Autocovariance</h2>
     <p>Given a stochastic process \(X(t)\), define a lag operator \(L(\cdot)\) that shifts the process by a time increment \(\tau\), i.e. \(L^{\tau}\big(X(t)\big)=X(t-\tau)\). Autocovariance, i.e. the covariance of \(X(t)\) with its lag \(L^{\tau}\big(X(t)\big)\), is given by \(E[(X(t)-\mu)\cdot (X(t-\tau)-\mu)]\) where \(\mu=E[X(t)]\). The expectation in integral form over the sample space \(\Omega\) and probability measure \(\mathbb{P}\) is</p>
@@ -259,16 +259,7 @@
     <p>If you have to implement this in Python it is (of course, load the necessary libraries):</p>
     <div class="code">autocov = ifft(fft(x) * conj(fft(x)))</div>
 
-    <div class="exercise">
-      <h2>Exercises</h2>
-      <ol start="0">
-        <li>You spotted it? We described autocovariance, not autocorrelation. Normalize your understanding and you will have the answer.</li>
-        <li>How do you define the conjugate?</li>
-        <li>How would you draw parallels with a moving average using FFT?</li>
-        <li>Can you identify the assumptions we made for this relationship to hold?</li>
-        <li>Do you know that <code>fft</code> in Python is a discretized fast Fourier transform algorithm?</li>
-      </ol>
-    </div>
+
   </article>
   </main>
 
